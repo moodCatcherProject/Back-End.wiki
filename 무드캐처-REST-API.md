@@ -719,7 +719,35 @@
 | -- | -- | -- | -- | -- |
 |무신사 상품 찾기|GET|/api/musinsa/:`keyword`|박준수|황수민|
 
+---
+### 무신사 상품 찾기 `GET`/api/musinsa/:`keyword`
+#### Request parameters
 
+```javascript
+<req.params>
+{
+ "keyword" : “테스트”,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”무신사 아이템 조회 성공”,
+ data :{
+    items: [
+       {
+         imgUrl : “http://abc”,
+         brand : “나이키”,        
+         name : “아디다스 운동화” ,
+         price : “79000원 50000원”,
+         url : “http://abc” 또는 null
+       } * 최대 30개
+    ]
+ }
+}
+```
+---
 
 </div>
 </details>
