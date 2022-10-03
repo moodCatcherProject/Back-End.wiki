@@ -908,6 +908,93 @@
 |대댓글 수정|PUT|/api/recomments/:`recommentId`|박준수|이수범|
 |대댓글 삭제|DELETE|/api/recomments/:`recommentId`|박준수|이수범|
 
+---
+### 대댓글 작성 `POST`/api/recomments?`commentId`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "commentId" : 1,
+}
+
+<req.body>
+{
+ "content" : “댓글입니다”,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”대댓글 생성 성공”,
+ data : {
+    recomment : {
+        commentId: 99,
+        recommentId : 1,
+        userId : 1,
+        imgUrl : “http://abc”, 
+        content : “댓글입니다”,
+        nickname : “영수”,
+        grade : ”man 4”,
+        createdAt : “DateForm”
+        }
+ }
+}
+```
+---
+### 대댓글 수정 `PUT`/api/recomments/:`recommentId`
+#### Request parameters
+
+```javascript
+<req.params>
+{
+ "recommentId" : 1,
+}
+
+<req.body>
+{
+ "content" : "수정된 댓글",
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”대댓글 수정 성공”,
+ data : {
+    recomment : {
+        commentId : 1,
+        recommentId : 1,
+        userId : 1, 
+        imgUrl : “http://abc”,
+        content : “댓글입니다”,
+        nickname : “영수”,
+       grade : ”man 5”,
+       createdAt : “DateForm”
+        }
+ }
+}
+```
+---
+### 대댓글 삭제 `DELETE`/api/recomments/:`recommentId`
+#### Request parameters
+
+```javascript
+<req.params>
+{
+ "recommentId" : 1,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”대댓글 삭제 성공”,
+ data : {}
+}
+```
+---
 
 </div>
 </details>
