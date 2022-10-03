@@ -15,11 +15,6 @@
 
 ---
 ### 웰컴메세지 `GET`/api/start
-- 초기화면 웰컴메세지 랜덤문구 111개 출력
-#### Request parameters
-```javascript
--
-```
 
 #### Response(success)
 ```javascript
@@ -31,13 +26,6 @@
  }
 }
 ```
-
-#### Response(error)
-```javascript
--
-```
----
-
 </div>
 </details>
 
@@ -60,6 +48,202 @@
 |로그아웃|DELETE|/api/auth/logout|박준수|황수민|
 
 
+---
+### 회원가입 `POST`/api/auth/signup
+#### Request parameters
+```javascript
+{
+ "email" : “test123@naver.com”,
+ "password" : “qwer123!”,
+ "confirmPw" : “qwer123!”,
+ "authNum" : “123456”
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”회원가입 성공”,
+ data : {}
+}
+```
+---
+### 이메일 확인 `GET`/api/auth/checkEmail?`email`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "email" : “abc@naver.com” 
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”이메일 확인 성공”,
+ data : {}
+}
+```
+---
+### 인증번호 발송 `POST`/api/auth/sendEmail?`type`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "type" : “signup” 또는 “password”
+}
+
+<req.body>
+{
+ "email" : “abc123@naver.com” 
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”인증번호 발송 성공”,
+ data : {}
+}
+```
+---
+### 인증번호 확인 `GET`/api/auth/check-authnum?`email`&`authNum`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "email" : “abc123@naver.com”,
+ "authNum" : “123456”
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 200
+ msg: "인증번호 확인 성공",
+ data : {
+  result: true
+ }
+},
+{
+ status : 400
+ msg : "인증번호 확인 실패",
+ data : {
+  result: false
+ }
+},
+```
+---
+### 로컬 로그인 `POST`/api/auth/login
+#### Request parameters
+
+```javascript
+{
+ "email" : “test123@naver.com”,
+ "password" : “1234abc!”
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 200,
+ "url" : "브라우저 주소/login/detail?exist=${exist}&token=${token}"
+}
+```
+  * exist : 기존 회원이면 true, 신규 회원이면 false
+  * token : “xxx.yyy.zzz”
+---
+### 소셜 로그인 `GET`/api/auth/kakao
+#### Response(success)
+```javascript
+{
+ status : 200,
+}
+```
+  * "브라우저 주소/login/detail?exist=${exist}&token=${token}"로 리다이렉트
+  * exist : 기존 회원이면 true, 신규 회원이면 false
+  * token : “xxx.yyy.zzz”
+---
+### 닉네임 확인 `GET`/api/auth/checkNickname?`nickname`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "nickname" : “테스트”,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”닉네임 확인 성공”,
+ data : {}
+}
+```
+---
+### 닉네임/성별/나이 추가 `POST`/api/auth/detail
+#### Request parameters
+
+```javascript
+{
+ "nickname" : ”권영”,
+ "age" : “20대”,
+ "gender" : “남자”
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”닉네임, 성별, 나이 추가 성공”,
+ data : {}
+}
+```
+---
+### 비밀번호 변경 `PUT`/api/auth/updatePw?`email`&`authNum`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "email" : “abc123@naver.com”,
+ "authNum" : “123456”
+}
+
+<req.body>
+{
+ "password" : “qwer123!” ,
+ "confirmPw" : “qwer123!”
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”비밀번호 변경 성공”,
+ data : {}
+}
+```
+---
+### 로그아웃 `DELETE`/api/auth/logout
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”로그아웃 성공”,
+ data : {}
+}
+```
+---
 </div>
 </details>
 
