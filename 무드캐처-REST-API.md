@@ -1008,6 +1008,35 @@
 | -- | -- | -- | -- | -- |
 |좋아요 등록/취소|PATCH|/api/like/?`postId`|신수정|황수민|
 
+---
+### 좋아요 등록/취소 `PATCH`/api/like/?`postId`
+#### Request parameters
+```javascript
+<req.query>
+{
+ "postId" : 1
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”좋아요 등록 성공”
+ data : {
+    "likeCount" : 10  +1
+ }
+}
+또는
+{
+ status : 201,
+ msg : ”좋아요 취소 성공”
+ data : {
+    "likeCount" : 10  -1
+ }
+}
+```
+---
 
 </div>
 </details>
