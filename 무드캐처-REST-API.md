@@ -1052,7 +1052,56 @@
 |알림 개별 삭제|DELETE|/api/notice/:`noticeId`|신수정|조권영|
 |알림 전체 삭제|DELETE|/api/notice|신수정|조권영|
 
+---
+### 알림 조회 `POST`/api/notice
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”알림 조회 성공”
+ data : {
+     notices : [
+       {
+         msg: “권영님이 게시물에 댓글을 달았습니다!”,
+         noticeId : 1,
+         postId : 1, 
+         duplication : 2,
+         imgUrl : http:// 해당 게시물의 이미지, 이미지가 필요 없는 알림이라면 default.jpg 기본이미지
+         createdAt : 알림의 작성 시간
+       } 
+     ]
+ }
+}
+```
+---
+### 알림 개별 삭제 `DELETE`/api/notice/:`noticeId`
+#### Request parameters
+```javascript
+<req.params>
+{
+ "noticeId" : 1
+}
+```
 
+#### Response(success)
+```javascript
+{
+ status : 200
+ msg : ”알림 개별 삭제 성공”
+ data : {}
+}
+```
+---
+### 알림 전체 삭제 `DELETE`/api/notice
+#### Response(success)
+```javascript
+{
+ status : 200
+ msg : ”알림 전체 삭제 성공”
+ data : {}
+}
+```
+---
 
 </div>
 </details>
