@@ -259,7 +259,98 @@
 |프로필 아이콘 수정|PATCH|/api/users|신수정|황수민|
 |회원탈퇴|DELETE|/api/users/signout|신수정|이수범|
 
+---
+### 유저정보 조회 `GET`/api/users/:`userId`
+#### Request parameters
 
+```javascript
+<req.params>
+{
+ "userId" : 1
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”유저 정보 조회 성공”,
+ data : {
+    userStatus: {
+        userId : 99
+        nickname : “영수”,
+        imgUrl : “http://abc”,
+        grade : “man 1”,
+        gender : “남자”,
+        age : “10대”,
+        repPostId : 3,
+        isExistsNotice : true,
+        moodPoint : “200”
+    },
+ }
+}
+```
+---
+### 유저정보 수정 `PUT`/api/users?`nickname`&`gender`&`age`&`original`
+#### Request parameters
+
+```javascript
+<req.query>
+{
+ "nickname" : “수수”,
+ "gender" : 남자,
+ "age" : 20대,
+ "original" : true //유저 사진 기본 이미지로 변경
+}
+
+<req.body>
+{
+ userValue : FormData
+}
+```
+  * req.query의 nickname, age, gender는 필수값이고 original은 선택사항
+  * req.query의 "original" : true 기재 시 req.body의 userValue는 기재X 
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”유저 정보 변경 성공”,
+ data : {}
+}
+```
+---
+### 프로필 아이콘 수정 `PATCH`/api/users
+#### Request parameters
+
+```javascript
+<req.body>
+{profileIcon : “moody”} 또는
+{profileIcon : “woman”} 또는
+{profileIcon : “man”},
+```
+
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”프로필 아이콘 변경 성공”,
+ data : {
+    userStatus: {
+        "grade" : “moody 1”,
+    },
+ }
+}
+```
+---
+### 회원탈퇴 `DELETE`/api/users/signout
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”유저 정보 삭제 성공”,
+ data :{}
+}
+```
+---
 
 </div>
 </details>
