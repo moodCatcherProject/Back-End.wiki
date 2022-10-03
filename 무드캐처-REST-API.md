@@ -764,7 +764,135 @@
 |댓글 수정|PUT|/api/comments/:`commentId`|박준수|이수범|
 |댓글 삭제|DELETE|/api/comments/:`commentId`|박준수|이수범|
 
+---
+### 댓글 작성 `POST`/api/comments?`postId`
+#### Request parameters
 
+```javascript
+<req.params>
+{
+ "postId" : 1,
+}
+
+<req.body>
+{
+ "content" : “댓글입니다”,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”댓글 생성 성공”,
+ data : {
+    comment : { 
+        commentId : 1,
+        userId : 1, 
+        postId: 1,
+        imgUrl : “http://abc”,
+        content : “댓글입니다”,
+        nickname : “영수”,
+        grade : ”man 4”,
+        createdAt : “방금전/*분전/*시간전”
+    }
+ }
+}
+```
+---
+### 댓글 조회 `GET`/api/comments?`postId`
+#### Request parameters
+
+```javascript
+<req.params>
+{
+ "postId" : 1,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”댓글 조회성공”
+ data : {
+    comments: [
+       {
+        userId : 1,
+        commentId : 2,
+        content : “좋아요”,
+        imgUrl : “http://abc”,
+        nickname : “영수”,
+        grade : “man 1”,
+        createdAt : “방금전/*분전/*시간전”,
+        recommentCount : 1
+        recomments: [
+                 {
+                   userId : 1,
+                   recommentId : 1,
+                   content : “좋아요”,
+                   imgUrl : “http://abc”,
+                   nickname : “영수”,
+                   grade : “man 1”,
+                   createdAt : “방금전/*분전/*시간전”
+                 } * 여러 개
+        ]
+       } * 여러 개
+    ]
+ }
+}
+```
+---
+### 댓글 수정 `PUT`/api/comments/:`commentId`
+#### Request parameters
+
+```javascript
+<req.params>
+{
+ "commentId" : 1,
+}
+
+<req.body>
+{
+ "content" : "수정된 댓글",
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : ”댓글 수정 성공”,
+ data : {
+    comment : {
+        postId : 99,
+        commentId : 1,
+        userId : 1, 
+        imgUrl : “http://abc”,
+        content : “수정 된 댓글입니다”,
+        nickname : “영수”,
+        grade : ”man 4”,
+        createdAt : “DateForm”
+        }
+ }
+}
+```
+---
+### 댓글 삭제 `DELETE`/api/comments/:`commentId`
+#### Request parameters
+
+```javascript
+<req.params>
+{
+ "commentId" : 1,
+}
+```
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : ”댓글 삭제 성공”,
+ data : {}
+}
+```
+---
 
 </div>
 </details>
