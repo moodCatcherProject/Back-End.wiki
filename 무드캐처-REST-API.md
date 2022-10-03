@@ -1117,7 +1117,75 @@
 |주변 유저정보 조회|GET|/api/map?`dist`|박준수|조권영|
 |무드 맵 ON/OFF|PATCH|/api/map/on-off|박준수|황수민|
 
+---
+### 위치좌표 갱신 `PATCH`/api/map
+#### Request parameters
+```javascript
+{
+ "latitude" : 33.xxx
+ "longitude" : 127.xx
+}
+```
 
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : “유저 좌표 업데이트”
+ data : {
+    "isExistsMap" : true //사용자가 지도의 기능 사용을 허락하는지(위치 좌표 공개 여부)
+ }
+}
+```
+---
+### 주변 유저정보 조회 `GET`/api/map?`dist`
+#### Request parameters
+```javascript
+<req.query>
+{
+ "dist" : 500.0
+}
+```
+
+#### Response(success)
+```javascript
+{
+ status : 200,
+ msg : “주변 사람 유저정보 배열 반환”,
+ data : {
+    aroundUser:[
+         {
+            userId,
+            nickname,
+            imgUrl,
+            latitude,
+            longitude
+         }
+    ]
+ }
+}
+```
+---
+### 무드 맵 ON/OFF `PATCH`/api/map/on-off
+#### Response(success)
+```javascript
+{
+ status : 201,
+ msg : “무드 맵 ON”
+ data : {
+    "isExistsMap" : true 
+ }
+}
+또는
+{
+ status : 201,
+ msg : “무드 맵 OFF”
+ data : {
+    "isExistsMap" : false 
+ }
+}
+```
+---
 
 </div>
 </details>
