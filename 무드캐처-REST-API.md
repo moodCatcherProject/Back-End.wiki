@@ -87,16 +87,16 @@
 ## posts
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-|게시물 작성|POST|/api/posts| -- | -- |
-|이미지 업데이트|PUT|/api/posts/:`postId`/image| -- | -- |
-|게시물 전체 조회|GET|/api/posts/?`userId`&`keyword`&`sort`&`type`&`gender`&`page`&`count`&`order`| -- | -- |
-|게시물 상세 조회|GET|/api/posts/detail/:postId| -- | -- |
-|게시물 수정|POST |/users/add-to-cart | -- | -- |
-|게시물 삭제|POST |/users/remove-cart-item | -- | -- |
-|대표 게시물 지정|POST| /users/payment-success | -- | -- |
-|대표 게시물 조회|GET |/users/auth | -- | -- |
-|인기 게시물 조회|GET |/users/logout | -- | -- |
-|명예의 전당 조회|POST |/users/add-to-cart | -- | -- |
+|게시물 작성|POST|/api/posts|박준수|조권영|
+|이미지 업데이트|PUT|/api/posts/:`postId`/image|박준수|조권영|
+|게시물 전체 조회|GET|/api/posts/?`userId`&`keyword`&`sort`&`type`&`gender`&`page`&`count`&`order`|박준수,신수정|조권영|
+|게시물 상세 조회|GET|/api/posts/detail/:`postId`|박준수|황수민|
+|게시물 수정|PUT|/api/posts/:`postId`|박준수|조권영|
+|게시물 삭제|DELETE|/api/posts/:`postId`|박준수|조권영|
+|대표 게시물 지정|PATCH|/api/posts/:`postId`|박준수|조권영|
+|대표 게시물 조회|GET|/api/posts/rep?`userId`|박준수|황수민|
+|인기 게시물 조회|GET|/api/posts/popular|박준수|황수민|
+|명예의 전당 조회|GET|/api/posts/honor?`page`&`count`|신수정|황수민|
 
 
 
@@ -110,13 +110,8 @@
 ## musinsa
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-| 회원가입|POST |/users/register | -- | -- |
-| 회원가입|POST |/users/login | -- | -- |
-| 회원가입|GET |/users/auth | -- | -- |
-| 회원가입|GET |/users/logout | -- | -- |
-| 회원가입|POST |/users/add-to-cart | -- | -- |
-| 회원가입|POST |/users/remove-cart-item | -- | -- |
-| 회원가입|POST| /users/payment-success | -- | -- |
+|무신사 상품 찾기|GET|/api/musinsa/:`keyword`|박준수|황수민|
+
 
 
 </div>
@@ -129,13 +124,11 @@
 ## comments
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-| 회원가입|POST |/users/register | -- | -- |
-| 회원가입|POST |/users/login | -- | -- |
-| 회원가입|GET |/users/auth | -- | -- |
-| 회원가입|GET |/users/logout | -- | -- |
-| 회원가입|POST |/users/add-to-cart | -- | -- |
-| 회원가입|POST |/users/remove-cart-item | -- | -- |
-| 회원가입|POST| /users/payment-success | -- | -- |
+|댓글 작성|POST|/api/comments?`postId`|박준수|이수범|
+|댓글 조회|GET|/api/comments?`postId`|박준수|이수범|
+|댓글 수정|PUT|/api/comments/:`commentId`|박준수|이수범|
+|댓글 삭제|DELETE|/api/comments/:`commentId`|박준수|이수범|
+
 
 
 </div>
@@ -148,13 +141,9 @@
 ## recomments
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-| 회원가입|POST |/users/register | -- | -- |
-| 회원가입|POST |/users/login | -- | -- |
-| 회원가입|GET |/users/auth | -- | -- |
-| 회원가입|GET |/users/logout | -- | -- |
-| 회원가입|POST |/users/add-to-cart | -- | -- |
-| 회원가입|POST |/users/remove-cart-item | -- | -- |
-| 회원가입|POST| /users/payment-success | -- | -- |
+|대댓글 작성|POST|/api/recomments?`commentId`|박준수|이수범|
+|대댓글 수정|PUT|/api/recomments/:`recommentId`|박준수|이수범|
+|대댓글 삭제|DELETE|/api/recomments/:`recommentId`|박준수|이수범|
 
 
 </div>
@@ -167,13 +156,7 @@
 ## like
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-| 회원가입|POST |/users/register | -- | -- |
-| 회원가입|POST |/users/login | -- | -- |
-| 회원가입|GET |/users/auth | -- | -- |
-| 회원가입|GET |/users/logout | -- | -- |
-| 회원가입|POST |/users/add-to-cart | -- | -- |
-| 회원가입|POST |/users/remove-cart-item | -- | -- |
-| 회원가입|POST| /users/payment-success | -- | -- |
+|좋아요 등록/취소|PATCH|/api/like/?`postId`|신수정|황수민|
 
 
 </div>
@@ -186,13 +169,10 @@
 ## notice
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-| 회원가입|POST |/users/register | -- | -- |
-| 회원가입|POST |/users/login | -- | -- |
-| 회원가입|GET |/users/auth | -- | -- |
-| 회원가입|GET |/users/logout | -- | -- |
-| 회원가입|POST |/users/add-to-cart | -- | -- |
-| 회원가입|POST |/users/remove-cart-item | -- | -- |
-| 회원가입|POST| /users/payment-success | -- | -- |
+|알림 조회|POST |/api/notice|신수정|조권영|
+|알림 개별 삭제|DELETE|/api/notice/:`noticeId`|신수정|조권영|
+|알림 전체 삭제|DELETE|/api/notice|신수정|조권영|
+
 
 
 </div>
@@ -205,13 +185,10 @@
 ## map
 | Descriptions | Method | URI | FE | BE
 | -- | -- | -- | -- | -- |
-| 회원가입|POST |/users/register | -- | -- |
-| 회원가입|POST |/users/login | -- | -- |
-| 회원가입|GET |/users/auth | -- | -- |
-| 회원가입|GET |/users/logout | -- | -- |
-| 회원가입|POST |/users/add-to-cart | -- | -- |
-| 회원가입|POST |/users/remove-cart-item | -- | -- |
-| 회원가입|POST| /users/payment-success | -- | -- |
+|위치좌표 갱신|PATCH|/api/map|박준수|조권영|
+|주변 유저정보 조회|GET|/api/map?`dist`|박준수|조권영|
+|무드 맵 ON/OFF|PATCH|/api/map/on-off|박준수|황수민|
+
 
 
 </div>
